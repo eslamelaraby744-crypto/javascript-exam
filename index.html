@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wanderlust · Your Global Travel Planner</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-paper-plane"></i></div>
+      <div class="brand-name">Wanderlust</div>
+    </div>
+
+    <nav class="nav-group">
+      <div class="nav-label">Main</div>
+      <a href="/" data-link data-nav="dashboard" class="nav-link"><i class="fa-solid fa-house"></i> Dashboard</a>
+    </nav>
+
+    <nav class="nav-group">
+      <div class="nav-label">Explore</div>
+      <a href="/holidays" data-link data-nav="holidays" class="nav-link"><i class="fa-regular fa-calendar-check"></i> Holidays</a>
+      <a href="/events" data-link data-nav="events" class="nav-link"><i class="fa-solid fa-ticket"></i> Events</a>
+      <a href="/weather" data-link data-nav="weather" class="nav-link"><i class="fa-solid fa-cloud-sun"></i> Weather</a>
+      <a href="/long-weekends" data-link data-nav="long-weekends" class="nav-link"><i class="fa-solid fa-umbrella-beach"></i> Long Weekends</a>
+    </nav>
+
+    <nav class="nav-group">
+      <div class="nav-label">Travel Tools</div>
+      <a href="/currency" data-link data-nav="currency" class="nav-link"><i class="fa-solid fa-money-bill-transfer"></i> Currency</a>
+      <a href="/sun-times" data-link data-nav="sun-times" class="nav-link"><i class="fa-solid fa-sun"></i> Sun Times</a>
+    </nav>
+
+    <nav class="nav-group">
+      <div class="nav-label">Personal</div>
+      <a href="/plans" data-link data-nav="plans" class="nav-link">
+        <i class="fa-solid fa-heart"></i> My Plans
+        <span class="nav-badge" id="nav-plans-badge">0</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+        <div>
+          <div class="user-name">Traveler</div>
+          <div class="user-sub">Planning mode</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <header class="main-header">
+      <div>
+        <h1 class="page-title" id="page-title">Dashboard</h1>
+        <p class="page-subtitle" id="page-subtitle">Welcome back! Ready to plan your next adventure?</p>
+      </div>
+      <div class="clock-chip"><i class="fa-regular fa-clock"></i> <span id="clock-text"></span></div>
+    </header>
+
+    <div id="view-root"></div>
+  </main>
+
+</div>
+
+<div id="toast-root"></div>
+
+<!-- Utilities & data -->
+<script src="js/utils.js"></script>
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+
+<!-- API services -->
+<script src="js/services/countries.js"></script>
+<script src="js/services/weather.js"></script>
+<script src="js/services/events.js"></script>
+<script src="js/services/currency.js"></script>
+<script src="js/services/suntimes.js"></script>
+
+<!-- Views -->
+<script src="js/views/BaseView.js"></script>
+<script src="js/views/DashboardView.js"></script>
+<script src="js/views/HolidaysView.js"></script>
+<script src="js/views/EventsView.js"></script>
+<script src="js/views/WeatherView.js"></script>
+<script src="js/views/LongWeekendsView.js"></script>
+<script src="js/views/CurrencyView.js"></script>
+<script src="js/views/SunTimesView.js"></script>
+<script src="js/views/MyPlansView.js"></script>
+
+<!-- Router & bootstrap -->
+<script src="js/router.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+  // Keep the sidebar "My Plans" badge in sync
+  function syncPlansBadge() {
+    const badge = document.getElementById("nav-plans-badge");
+    if (badge) badge.textContent = PlansStore.getAll().length;
+  }
+  document.addEventListener("DOMContentLoaded", syncPlansBadge);
+  window.addEventListener("plans:updated", syncPlansBadge);
+</script>
+
+</body>
+</html>
